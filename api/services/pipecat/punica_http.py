@@ -59,6 +59,7 @@ def get_shared_punica_http_client(
     client = _SHARED_CLIENTS.get(key)
     if client is None or client.is_closed:
         client = _NonClosingSharedAsyncHttpxClient(
+            timeout=12.0,
             limits=httpx.Limits(
                 max_keepalive_connections=20,
                 max_connections=100,
